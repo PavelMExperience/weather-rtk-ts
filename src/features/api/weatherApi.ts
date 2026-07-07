@@ -5,6 +5,9 @@ import type {WeatherResponse} from "../../utils/types";
 export const weatherApi = createApi({
     reducerPath: 'weatherApi',
     baseQuery: fetchBaseQuery({baseUrl: BASE_URL}),
+    // Глобально для всех эндпоинтов в этом API.
+    keepUnusedDataFor: 30,
+
     endpoints: builder => ({
         getWeatherByCity: builder.query<WeatherResponse, string>({
             query: (city) =>  `/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric`
